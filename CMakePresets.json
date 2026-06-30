@@ -1,0 +1,37 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "clearcore-debug",
+      "displayName": "ClearCore Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/debug",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi-toolchain.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CLEARCORE_PACKAGE_ROOT": "$env{USERPROFILE}/AppData/Local/Arduino15/packages/ClearCore/hardware/sam/1.7.0",
+        "CMSIS_ROOT": "$env{USERPROFILE}/AppData/Local/Arduino15/packages/arduino/tools/CMSIS/4.5.0",
+        "UF2_BUILDER": "$env{USERPROFILE}/AppData/Local/Arduino15/packages/ClearCore/hardware/sam/1.7.0/Teknic/Tools/uf2-builder/Release/uf2-builder.exe"
+      }
+    },
+    {
+      "name": "clearcore-release",
+      "displayName": "ClearCore Release",
+      "inherits": "clearcore-debug",
+      "binaryDir": "${sourceDir}/out/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "clearcore-debug",
+      "configurePreset": "clearcore-debug"
+    },
+    {
+      "name": "clearcore-release",
+      "configurePreset": "clearcore-release"
+    }
+  ]
+}

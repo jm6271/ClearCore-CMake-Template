@@ -1,0 +1,167 @@
+# -----------------------------------------------------------------------------
+# CMake build output
+# -----------------------------------------------------------------------------
+
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+install_manifest.txt
+compile_commands.json
+
+# Generated package/configuration files
+CPackConfig.cmake
+CPackSourceConfig.cmake
+_CPack_Packages/
+
+# Testing
+Testing/
+CTestCostData.txt
+LastTest.log
+
+# -----------------------------------------------------------------------------
+# CMake user-specific configuration
+# -----------------------------------------------------------------------------
+
+CMakeUserPresets.json
+
+# -----------------------------------------------------------------------------
+# Compiled files
+# -----------------------------------------------------------------------------
+
+*.o
+*.obj
+*.lo
+
+*.a
+*.lib
+
+*.so
+*.so.*
+*.dylib
+*.dll
+
+*.exe
+*.out
+*.app
+
+*.elf
+*.bin
+*.hex
+*.uf2
+*.map
+
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.iobj
+*.ipdb
+
+# Precompiled headers
+*.gch
+*.pch
+
+# Dependency files
+*.d
+
+# -----------------------------------------------------------------------------
+# Visual Studio
+# -----------------------------------------------------------------------------
+
+.vs/
+*.sln
+*.slnx
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# JetBrains / CLion
+.idea/
+cmake-build-*/
+
+# -----------------------------------------------------------------------------
+# Package managers
+# -----------------------------------------------------------------------------
+
+# vcpkg build artifacts
+vcpkg_installed/
+
+# Conan
+.conan/
+conanbuildinfo.*
+conan.lock
+graph_info.json
+
+# Hunter
+_Hunter/
+
+# -----------------------------------------------------------------------------
+# Coverage and profiling
+# -----------------------------------------------------------------------------
+
+coverage/
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+lcov.info
+
+# -----------------------------------------------------------------------------
+# Static analysis and tooling
+# -----------------------------------------------------------------------------
+
+.cache/
+.clangd/
+.cache/clangd/
+
+# -----------------------------------------------------------------------------
+# Operating system files
+# -----------------------------------------------------------------------------
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux/editor backup files
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# -----------------------------------------------------------------------------
+# Temporary files
+# -----------------------------------------------------------------------------
+
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.orig
+*.rej
+
+# Logs
+*.log

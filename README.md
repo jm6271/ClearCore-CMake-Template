@@ -25,6 +25,8 @@ You need the following installed before you can configure or build the project:
 
 The default `CMakePresets.json` assumes the ClearCore package is installed under the standard Arduino15 locations. If your Arduino installation uses different paths, update the preset cache variables or pass the paths to CMake manually.
 
+Arduino IDE comes with a bundled GCC. You will need to add this to your path. It should be located in `C:\Users\USERNAME\AppData\Local\Arduino15\packages\arduino\tools\arm-none-eabi-gcc\7-2017q4\bin`
+
 ## Project Layout
 
 - `CMakeLists.txt`: Main CMake build file for the ClearCore firmware target

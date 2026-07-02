@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.25)
 
 project(@PROJECT_NAME@ LANGUAGES C CXX ASM)
 
+include(cmake/FindArduinoPackages.cmake)
+
 if(NOT DEFINED CLEARCORE_PACKAGE_ROOT)
     message(FATAL_ERROR
         "Set CLEARCORE_PACKAGE_ROOT to the installed ClearCore package directory.")

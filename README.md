@@ -23,7 +23,16 @@ You need the following installed before you can configure or build the project:
 - CMake 3.25 or newer
 - Ninja
 
-The default `CMakePresets.json` assumes the ClearCore package is installed under the standard Arduino15 locations. If your Arduino installation uses different paths, update the preset cache variables or pass the paths to CMake manually.
+By default, CMake looks for Arduino packages under
+`%LOCALAPPDATA%\Arduino15\packages`. It expects the ClearCore package at
+`ClearCore\hardware\sam\<version>` within that directory and automatically
+selects the newest installed numeric version. It also finds the matching
+Arduino CMSIS installation under `arduino\tools\CMSIS\<version>`.
+
+If your packages are installed elsewhere, set the `ARDUINO_PACKAGES_ROOT`
+CMake cache variable to the directory that contains the `ClearCore` and
+`arduino` package folders. To select a specific installed version instead of
+the newest one, set `CLEARCORE_VERSION` and/or `CMSIS_VERSION`.
 
 Arduino IDE comes with a bundled GCC. You will need to add this to your path. It should be located in `C:\Users\USERNAME\AppData\Local\Arduino15\packages\arduino\tools\arm-none-eabi-gcc\7-2017q4\bin`
 

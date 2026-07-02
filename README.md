@@ -41,8 +41,10 @@ Arduino IDE comes with a bundled GCC. You will need to add this to your path. It
 - `CMakeLists.txt`: Main CMake build file for the ClearCore firmware target
 - `CMakePresets.json`: Default Debug and Release configure/build presets
 - `cmake/arm-none-eabi-toolchain.cmake`: Cross-compilation toolchain configuration
+- `cmake/FindArduinoPackages.cmake`: Finds the required packages from your Arduino IDE installation
 - `src/main.cpp`: Minimal example firmware entry point
 - `init-project.ps1`: PowerShell script that initializes the template project
+- `.github/workflows/ci.yml`: A GitHub Actions workflow that builds the project
 
 ## Getting Started
 
@@ -96,6 +98,7 @@ The build produces an ELF file and, after the post-build step runs, matching `.b
 - The Arduino-style `setup()` and `loop()` functions are declared with C linkage so the ClearCore runtime can call them.
 - When adding more files, remember to add them to the list of files in the main executable definition in CMakeLists.txt
 - If you move the ClearCore package, CMSIS, or UF2 builder, update the CMake cache variables accordingly.
+- If you want to continue using the included CI workflow, remove the step that runs the init script.
 
 
 ## License

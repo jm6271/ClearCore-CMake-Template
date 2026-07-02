@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Initialize project
+        shell: pwsh
+        run: ./init-project.ps1 -Name ClearCoreTestApp
+
+      - name: Install Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install ClearCore platform
+        shell: pwsh
+        run: |
+          $packageIndex = "https://www.teknic.com/files/downloads/package_clearcore_index.json"
+          arduino-cli core update-index --additional-urls $packageIndex
+          arduino-cli core install ClearCore:sam --additional-urls $packageIndex
+
+          $gccVersion = Get-ChildItem `
+            -Path "$env:LOCALAPPDATA/Arduino15/packages/arduino/tools/arm-none-eabi-gcc" `
+            -Directory |
+            Sort-Object Name -Descending |
+            Select-Object -First 1
+          $gccBin = Join-Path $gccVersion.FullName "bin"
+
+          if (-not (Test-Path $gccBin)) {
+            throw "The ARM GCC bin directory was not installed."
+          }
+
+          $gccBin | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Configure
+        run: cmake --preset clearcore-release
+
+      - name: Build
+        run: cmake --build --preset clearcore-release
